@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Will You Be My Valentine? 💕</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Georgia', serif;
+            background: linear-gradient(135deg, #fce4ec 0%, #f8bbd0 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* White roses background */
+        .rose {
+            position: absolute;
+            font-size: 40px;
+            opacity: 0.3;
+            animation: float 20s infinite ease-in-out;
+            pointer-events: none;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(10deg); }
+        }
+
+        /* Fireworks */
+        .firework {
+            position: fixed;
+            width: 5px;
+            height: 5px;
+            border-radius: 50%;
+            pointer-events: none;
+        }
+
+        @keyframes explode {
+            0% {
+                opacity: 1;
+                transform: translate(0, 0) scale(1);
+            }
+            100% {
+                opacity: 0;
+                transform: translate(var(--tx), var(--ty)) scale(0);
+            }
+        }
+
+        /* Main container */
+        .container {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 40px;
+            border-radius: 30px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.2);
+            text-align: center;
+            max-width: 500px;
+            width: 90%;
+            position: relative;
+            z-index: 10;
+        }
+
+        /* Cat image */
+        .cat-container {
+            margin-bottom: 30px;
+            animation: sadFloat 2s ease-in-out infinite;
+        }
+
+        @keyframes sadFloat {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .cat {
+            font-size: 120px;
+            filter: grayscale(30%);
+        }
+
+        .tear {
+            display: inline-block;
+            animation: tear 1.5s ease-in-out infinite;
+            margin-left: -20px;
+        }
+
+        @keyframes tear {
+            0%, 100% { transform: translateY(0); opacity: 0; }
+            50% { transform: translateY(20px); opacity: 1; }
+        }
+
+        /* Text */
+        h1 {
+            color: #d81b60;
+            font-size: 32px;
+            margin-bottom: 20px;
+            font-weight: normal;
+        }
+
+        .question {
+            color: #880e4f;
+            font-size: 24px;
+            margin-bottom: 30px;
+            font-style: italic;
+        }
+
+        /* Buttons */
+        .buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            margin-top: 30px;
+            flex-wrap: wrap;
+        }
+
+        button {
+            padding: 15px 40px;
+            font-size: 20px;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            font-family: 'Georgia', serif;
+            transition: all 0.3s ease;
+            font-weight: bold;
+        }
+
+        .yes-btn {
+            background: linear-gradient(135deg, #e91e63 0%, #f06292 100%);
+            color: white;
+            box-shadow: 0 5px 15px rgba(233, 30, 99, 0.4);
+        }
+
+        .yes-btn:hover {
+            transform: scale(1.1);
+            box-shadow: 0 8px 25px rgba(233, 30, 99, 0.6);
+        }
+
+        .no-btn {
+            background: linear-gradient(135deg, #9e9e9e 0%, #bdbdbd 100%);
+            color: white;
+            position: relative;
+            box-shadow: 0 5px 15px rgba(158, 158, 158, 0.4);
+        }
+
+        /* Success message */
+        .success-message {
+            display: none;
+            animation: fadeIn 1s ease-in;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: scale(0.8); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        .success-message h2 {
+            color: #e91e63;
+            font-size: 36px;
+            margin-bottom: 20px;
+        }
+
+        .success-message p {
+            color: #880e4f;
+            font-size: 22px;
+            margin-bottom: 20px;
+        }
+
+        .hearts {
+            font-size: 50px;
+            animation: heartBeat 1s ease-in-out infinite;
+        }
+
+        @keyframes heartBeat {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.2); }
+        }
+
+        /* Happy cat */
+        .happy-cat {
+            font-size: 120px;
+            animation: bounce 0.5s ease-in-out infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-15px); }
+        }
+
+        /* Mobile responsive */
+        @media (max-width: 600px) {
+            .container {
+                padding: 30px 20px;
+            }
+            
+            h1 {
+                font-size: 24px;
+            }
+            
+            .question {
+                font-size: 18px;
+            }
+            
+            .cat {
+                font-size: 80px;
+            }
+            
+            button {
+                padding: 12px 30px;
+                font-size: 18px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- White roses background -->
+    <div id="roses"></div>
+
+    <!-- Main container -->
+    <div class="container">
+        <div id="proposal">
+            <div class="cat-container">
+                <div class="cat">😿</div>
+                <div class="tear">💧</div>
+            </div>
+            
+            <h1>Will you be my Valentine,</h1>
+            <p class="question">Anilla? 💕</p>
+            
+            <div class="buttons">
+                <button class="yes-btn" onclick="sayYes()">Yes! 💖</button>
+                <button class="no-btn" id="noBtn" onmouseover="moveButton()" onclick="moveButton()">No 😢</button>
+            </div>
+        </div>
+
+        <div class="success-message" id="successMessage">
+            <div class="happy-cat">😻</div>
+            <h2>Yay! 🎉</h2>
+            <p>You made me the happiest! 💕</p>
+            <div class="hearts">💖 💗 💝 💞 💓</div>
+        </div>
+    </div>
+
+    <script>
+        // Create white roses background
+        function createRoses() {
+            const rosesContainer = document.getElementById('roses');
+            const whiteRoseEmojis = ['🤍', '💮', '🌸'];
+            
+            for (let i = 0; i < 40; i++) {
+                const rose = document.createElement('div');
+                rose.className = 'rose';
+                rose.textContent = whiteRoseEmojis[Math.floor(Math.random() * whiteRoseEmojis.length)];
+                rose.style.left = Math.random() * 100 + '%';
+                rose.style.top = Math.random() * 100 + '%';
+                rose.style.animationDelay = Math.random() * 5 + 's';
+                rose.style.fontSize = (Math.random() * 40 + 35) + 'px';
+                rosesContainer.appendChild(rose);
+            }
+        }
+
+        // Move No button randomly
+        function moveButton() {
+            const noBtn = document.getElementById('noBtn');
+            const container = document.querySelector('.container');
+            
+            const maxX = window.innerWidth - noBtn.offsetWidth - 40;
+            const maxY = window.innerHeight - noBtn.offsetHeight - 40;
+            
+            const randomX = Math.random() * maxX;
+            const randomY = Math.random() * maxY;
+            
+            noBtn.style.position = 'fixed';
+            noBtn.style.left = randomX + 'px';
+            noBtn.style.top = randomY + 'px';
+            noBtn.style.transition = 'all 0.3s ease';
+        }
+
+        // Create fireworks
+        function createFirework(x, y) {
+            const colors = ['#ff0080', '#ff0040', '#ff00ff', '#ff80ff', '#ff99cc'];
+            const particleCount = 30;
+            
+            for (let i = 0; i < particleCount; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'firework';
+                particle.style.background = colors[Math.floor(Math.random() * colors.length)];
+                particle.style.left = x + 'px';
+                particle.style.top = y + 'px';
+                
+                const angle = (Math.PI * 2 * i) / particleCount;
+                const velocity = 100 + Math.random() * 100;
+                const tx = Math.cos(angle) * velocity;
+                const ty = Math.sin(angle) * velocity;
+                
+                particle.style.setProperty('--tx', tx + 'px');
+                particle.style.setProperty('--ty', ty + 'px');
+                particle.style.animation = 'explode 1s ease-out forwards';
+                
+                document.body.appendChild(particle);
+                
+                setTimeout(() => particle.remove(), 1000);
+            }
+        }
+
+        // Launch multiple fireworks
+        function launchFireworks() {
+            const fireworksInterval = setInterval(() => {
+                const x = Math.random() * window.innerWidth;
+                const y = Math.random() * window.innerHeight;
+                createFirework(x, y);
+            }, 200);
+
+            setTimeout(() => clearInterval(fireworksInterval), 5000);
+        }
+
+        // Handle Yes button
+        function sayYes() {
+            document.getElementById('proposal').style.display = 'none';
+            document.getElementById('successMessage').style.display = 'block';
+            
+            // Launch fireworks
+            launchFireworks();
+            
+            // Play celebration animation
+            setTimeout(() => {
+                for (let i = 0; i < 10; i++) {
+                    setTimeout(() => {
+                        const x = Math.random() * window.innerWidth;
+                        const y = Math.random() * window.innerHeight;
+                        createFirework(x, y);
+                    }, i * 300);
+                }
+            }, 500);
+        }
+
+        // Initialize
+        createRoses();
+
+        // Add touch support for mobile
+        document.getElementById('noBtn').addEventListener('touchstart', function(e) {
+            e.preventDefault();
+            moveButton();
+        });
+    </script>
+</body>
+</html>
